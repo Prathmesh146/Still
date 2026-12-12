@@ -3,8 +3,8 @@
    Passcode Lock • Brain Dump • Mood & Triggers • Intentions
    ========================================================= */
 (() => {
-  // Replace with your own email address before publishing to GitHub Pages
-  const SUPPORT_EMAIL = 'support@example.com';
+  // Customer care and support email for the Feedback & Support modal
+  const SUPPORT_EMAIL = 'prathmeshmore146@gmail.com';
 
   const S = window.StillStorage;
 
@@ -216,12 +216,13 @@
   }
   function sendFeedbackEmail() {
     const category = document.getElementById('fb-category').value;
-    const message = document.getElementById('fb-message').value.trim();
-    const subject = encodeURIComponent(`Still App Feedback — ${category}`);
-    const ratingLine = state.rating ? `Rating: ${state.rating}/5\n\n` : '';
-    const body = encodeURIComponent(`${ratingLine}${message || '(Write your message here)'}`);
-    window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
-    toast('Opening your email client...');
+    const subjectInput = document.getElementById('fb-subject').value.trim();
+    const message = document.getElementById('fb-message').value;
+    const subject = encodeURIComponent(subjectInput || `Still App Feedback — ${category}`);
+    const body = encodeURIComponent(message);
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SUPPORT_EMAIL)}&su=${subject}&body=${body}`;
+    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    toast('Opening Gmail compose...');
   }
 
   /* ---------- PASSCODE SETTINGS MODAL ---------- */

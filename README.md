@@ -28,7 +28,7 @@ No build tools, package managers, or external CDNs required.
 
 ## Customization
 
-- **Support / Feedback Email:** Update the single `SUPPORT_EMAIL` constant at the top of `js/app.js` before publishing.
+- **Support / Feedback Email:** Configured via `SUPPORT_EMAIL` at the top of `js/app.js` (`prathmeshmore146@gmail.com`).
 - **Botanical Frame:** Replace `assets/nature-frame.png` with any transparent PNG frame of your choice.
 
 ## License
