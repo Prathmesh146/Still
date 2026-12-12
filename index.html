@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font="serif">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Still — Minimalist Journal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1917'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%236ee7b7' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- Fixed Transparent Blurred Botanical Background Layer -->
+  <div class="nature-bg" aria-hidden="true">
+    <img src="assets/nature-frame.png" alt="" class="nature-frame-img" />
+  </div>
+
+  <!-- =========================================================
+       FROSTED GLASS PASSCODE LOCK SCREEN (Default: 110312)
+       ========================================================= -->
+  <div id="lock-screen" class="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+    <div class="lock-card" id="lock-card">
+      <div class="lock-brand">
+        <span class="brand-mark large" aria-hidden="true"></span>
+        <h1 id="lock-title">Still</h1>
+        <p class="lock-sub" id="lock-subtitle">Enter your 6-digit passcode to unlock</p>
+      </div>
+
+      <div class="lock-dots" id="lock-dots" aria-live="polite">
+        <span class="lock-dot"></span>
+        <span class="lock-dot"></span>
+        <span class="lock-dot"></span>
+        <span class="lock-dot"></span>
+        <span class="lock-dot"></span>
+        <span class="lock-dot"></span>
+      </div>
+
+      <div class="lock-feedback" id="lock-feedback" aria-live="polite"></div>
+
+      <div class="lock-keypad" id="lock-keypad">
+        <button type="button" class="pad-key" data-key="1">1</button>
+        <button type="button" class="pad-key" data-key="2">2</button>
+        <button type="button" class="pad-key" data-key="3">3</button>
+        <button type="button" class="pad-key" data-key="4">4</button>
+        <button type="button" class="pad-key" data-key="5">5</button>
+        <button type="button" class="pad-key" data-key="6">6</button>
+        <button type="button" class="pad-key" data-key="7">7</button>
+        <button type="button" class="pad-key" data-key="8">8</button>
+        <button type="button" class="pad-key" data-key="9">9</button>
+        <button type="button" class="pad-key pad-util" data-key="CLR">Clear</button>
+        <button type="button" class="pad-key" data-key="0">0</button>
+        <button type="button" class="pad-key pad-util" data-key="BACK" aria-label="Backspace">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN JOURNAL WORKSPACE
+       ========================================================= -->
+  <div class="app-shell" id="app-shell">
+    <!-- Minimal Frosted Header -->
+    <header class="top-nav">
+      <div class="nav-brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Still</span>
+      </div>
+
+      <nav class="pillar-tabs" role="tablist" aria-label="Journal Pillars">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="dump">Brain Dump</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mood">Mood &amp; Triggers</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="intentions">Intentions</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="ghost-btn" id="btn-archive" title="Open Archive Drawer (Ctrl/Cmd + E)">Archive</button>
+        <button type="button" class="ghost-btn" id="btn-font" title="Switch Writing Font">Aa</button>
+        <button type="button" class="ghost-btn" id="btn-export" title="Export JSON Backup">Export</button>
+        <button type="button" class="ghost-btn" id="btn-import" title="Import JSON Backup">Import</button>
+        <input type="file" id="import-input" accept="application/json,.json" hidden />
+        <button type="button" class="ghost-btn icon-only" id="btn-help" title="Help, Rating &amp; Support" aria-label="Help and Support">?</button>
+        <button type="button" class="ghost-btn" id="btn-lock" title="Lock Journal">Lock</button>
+        <button type="button" class="ghost-btn icon-only" id="btn-theme" title="Toggle Light / Dark Theme" aria-label="Toggle theme">◐</button>
+      </div>
+    </header>
+
+    <!-- Main Focused Workspace -->
+    <main class="main-container">
+
+      <!-- PILLAR 1: BRAIN DUMP CANVAS -->
+      <section id="panel-dump" class="panel active" role="tabpanel">
+        <div class="glass-card dump-card">
+          <div class="dump-topbar">
+            <div class="dump-meta">
+              <span id="dump-date" class="subtle-date"></span>
+              <span id="dump-wc" class="subtle-count">0 words</span>
+            </div>
+
+            <div class="purge-control">
+              <div class="purge-ring-wrap" aria-hidden="true">
+                <svg viewBox="0 0 36 36" class="purge-ring-svg">
+                  <circle cx="18" cy="18" r="15" class="purge-ring-track" />
+                  <circle cx="18" cy="18" r="15" class="purge-ring-fill" id="purge-ring-fill" />
+                </svg>
+              </div>
+              <span id="purge-timer-display" class="timer-display">03:00</span>
+              <button type="button" class="subtle-btn" id="btn-purge-toggle">Start 3-Min Purge</button>
+              <button type="button" class="subtle-btn hidden" id="btn-purge-reset">Reset</button>
+            </div>
+          </div>
+
+          <textarea
+            id="dump-textarea"
+            class="dump-editor"
+            placeholder="Let everything out. No titles, no structure, no judgment..."
+          ></textarea>
+
+          <div class="dump-footer">
+            <div class="tag-area">
+              <div class="quick-tags">
+                <button type="button" class="tag-pill" data-tag="#thoughts">#thoughts</button>
+                <button type="button" class="tag-pill" data-tag="#ideas">#ideas</button>
+                <button type="button" class="tag-pill" data-tag="#vent">#vent</button>
+                <button type="button" class="tag-pill" data-tag="#work">#work</button>
+              </div>
+              <input
+                type="text"
+                id="dump-tags"
+                class="minimal-input tag-input"
+                placeholder="Tags (comma or space separated)"
+              />
+            </div>
+
+            <div class="save-area">
+              <span class="shortcut-hint">Ctrl/Cmd + Enter</span>
+              <button type="button" class="primary-btn" id="btn-save-dump">Save Entry</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PILLAR 2: MOOD & TRIGGER LOG -->
+      <section id="panel-mood" class="panel" role="tabpanel">
+        <div class="section-intro">
+          <h1>Mood &amp; Trigger Log</h1>
+          <p class="muted">Notice what lifts you up and what drains you over time.</p>
+        </div>
+
+        <div class="glass-card checkin-card">
+          <div class="card-label">HOW DO YOU FEEL RIGHT NOW?</div>
+          <div class="mood-grid" id="mood-grid">
+            <button type="button" class="mood-chip" data-mood="Calm">
+              <span class="mood-dot dot-calm"></span>Calm
+            </button>
+            <button type="button" class="mood-chip" data-mood="Energized">
+              <span class="mood-dot dot-energized"></span>Energized
+            </button>
+            <button type="button" class="mood-chip" data-mood="Neutral">
+              <span class="mood-dot dot-neutral"></span>Neutral
+            </button>
+            <button type="button" class="mood-chip" data-mood="Anxious">
+              <span class="mood-dot dot-anxious"></span>Anxious
+            </button>
+            <button type="button" class="mood-chip" data-mood="Overwhelmed">
+              <span class="mood-dot dot-overwhelmed"></span>Overwhelmed
+            </button>
+            <button type="button" class="mood-chip" data-mood="Drained">
+              <span class="mood-dot dot-drained"></span>Drained
+            </button>
+          </div>
+
+          <div class="trigger-row">
+            <input
+              type="text"
+              id="mood-trigger"
+              class="minimal-input"
+              placeholder="Optional 1-line trigger or context (e.g., skipped walk, deep work session, exam prep)..."
+            />
+            <button type="button" class="primary-btn" id="btn-log-mood">Log Check-In</button>
+          </div>
+        </div>
+
+        <div class="glass-card insights-card">
+          <div class="card-head">
+            <div class="card-label">PATTERN INSIGHTS</div>
+            <div class="range-toggle">
+              <button type="button" class="range-btn active" data-range="7">7 Days</button>
+              <button type="button" class="range-btn" data-range="30">30 Days</button>
+            </div>
+          </div>
+
+          <div id="mood-insights-body" class="insights-body"></div>
+        </div>
+
+        <div class="glass-card recent-moods-card">
+          <div class="card-label">RECENT CHECK-INS</div>
+          <div id="mood-history" class="mood-history"></div>
+        </div>
+      </section>
+
+      <!-- PILLAR 3: INTENTION & HABIT ANCHOR -->
+      <section id="panel-intentions" class="panel" role="tabpanel">
+        <div class="section-intro">
+          <h1>Daily Intentions</h1>
+          <p class="muted">One clear objective and up to three grounding habits. Nothing more.</p>
+        </div>
+
+        <div class="glass-card intention-card">
+          <div class="card-head">
+            <div class="card-label">TODAY — <span id="intent-date-label"></span></div>
+            <div class="date-step">
+              <button type="button" class="subtle-btn" id="intent-prev" aria-label="Previous day">←</button>
+              <button type="button" class="subtle-btn" id="intent-today">Today</button>
+              <button type="button" class="subtle-btn" id="intent-next" aria-label="Next day">→</button>
+            </div>
+          </div>
+
+          <div class="primary-objective-wrap">
+            <label for="primary-objective" class="field-label">Primary Objective</label>
+            <input
+              type="text"
+              id="primary-objective"
+              class="minimal-input objective-input"
+              placeholder="If I only finish one thing today..."
+            />
+          </div>
+
+          <div class="habits-anchor">
+            <div class="field-label">Daily Anchors (Max 3)</div>
+            <div id="anchor-list" class="anchor-list"></div>
+          </div>
+        </div>
+
+        <div class="glass-card consistency-card">
+          <div class="card-head">
+            <div class="card-label">CONSISTENCY — LAST 12 WEEKS</div>
+            <div class="streak-summary" id="streak-summary">Current streak: 0 days</div>
+          </div>
+          <div class="consistency-scroll">
+            <div id="consistency-grid" class="consistency-grid" aria-label="12-week consistency grid"></div>
+          </div>
+          <div class="grid-legend">
+            <span>Less</span>
+            <i class="cg-swatch lv0"></i>
+            <i class="cg-swatch lv1"></i>
+            <i class="cg-swatch lv2"></i>
+            <i class="cg-swatch lv3"></i>
+            <span>More</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Slide-Over Archive Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="archive-drawer" class="archive-drawer" aria-label="Journal Archive" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Archive</h2>
+      <button type="button" class="ghost-btn icon-only" id="btn-close-archive" aria-label="Close archive">×</button>
+    </div>
+
+    <div class="drawer-filters">
+      <input type="search" id="archive-search" class="minimal-input" placeholder="Search entries or tags..." />
+      <div class="filter-row">
+        <input type="date" id="archive-date" class="minimal-input" aria-label="Filter by date" />
+        <button type="button" class="subtle-btn" id="btn-clear-filters">Clear</button>
+      </div>
+      <div id="archive-tag-bar" class="archive-tag-bar"></div>
+    </div>
+
+    <div id="archive-list" class="archive-list"></div>
+  </aside>
+
+  <!-- Help & Support, Rating & Feedback Modal -->
+  <div id="help-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="glass-card help-modal-card">
+      <div class="card-head">
+        <h2 id="help-title" style="margin:0;font-size:17px;">Help &amp; Support</h2>
+        <button type="button" class="ghost-btn icon-only" id="btn-close-help" aria-label="Close">×</button>
+      </div>
+
+      <div class="help-section">
+        <div class="card-label">QUICK GUIDE &amp; SHORTCUTS</div>
+        <ul class="guide-list">
+          <li><strong>Brain Dump:</strong> Free-write without titles. Use the <em>3-Min Purge</em> timer or press <code>Ctrl/Cmd + Enter</code> to save.</li>
+          <li><strong>Archive:</strong> Press <code>Ctrl/Cmd + E</code> to search entries, filter by date or <code>#tag</code>.</li>
+          <li><strong>Mood &amp; Triggers:</strong> Log quick emotional check-ins to reveal 7- and 30-day patterns.</li>
+          <li><strong>Daily Intentions:</strong> Set 1 objective + up to 3 grounding habits; track streaks on the 12-week grid.</li>
+          <li><strong>Privacy:</strong> 100% browser-stored locally with zero servers. Export JSON anytime to back up your data.</li>
+        </ul>
+        <div class="security-actions">
+          <button type="button" class="subtle-btn" id="btn-open-change-pm">Change Passcode</button>
+          <button type="button" class="subtle-btn warn-text" id="btn-reset-pm">Reset Passcode</button>
+        </div>
+      </div>
+
+      <div class="help-section">
+        <div class="card-label">RATE YOUR EXPERIENCE</div>
+        <div class="rating-row">
+          <div class="star-group" id="star-group" role="radiogroup" aria-label="Rate Still">
+            <button type="button" class="star-btn" data-star="1" aria-label="1 star">★</button>
+            <button type="button" class="star-btn" data-star="2" aria-label="2 stars">★</button>
+            <button type="button" class="star-btn" data-star="3" aria-label="3 stars">★</button>
+            <button type="button" class="star-btn" data-star="4" aria-label="4 stars">★</button>
+            <button type="button" class="star-btn" data-star="5" aria-label="5 stars">★</button>
+          </div>
+          <span class="rating-badge hidden" id="rating-badge"></span>
+        </div>
+      </div>
+
+      <div class="help-section">
+        <div class="card-label">SEND FEEDBACK &amp; SUPPORT</div>
+        <div class="feedback-form">
+          <select id="fb-category" class="minimal-input" aria-label="Feedback category">
+            <option value="General">General</option>
+            <option value="Bug Report">Bug Report</option>
+            <option value="Feature Request">Feature Request</option>
+          </select>
+          <textarea id="fb-message" class="minimal-input fb-textarea" placeholder="Share a thought, bug report, or feature idea..."></textarea>
+          <button type="button" class="primary-btn" id="btn-send-feedback">Send via Email</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Update Passcode Modal -->
+  <div id="passcode-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="glass-card modal-card">
+      <div class="card-head">
+        <h2 id="pm-title" style="margin:0;font-size:16px;">Security Passcode</h2>
+        <button type="button" class="ghost-btn icon-only" id="btn-close-pm" aria-label="Close">×</button>
+      </div>
+      <p class="muted" style="margin:0;">Update your 6-digit passcode stored locally on this device.</p>
+      <div class="pm-fields">
+        <label class="field-label" for="pm-current">Current Passcode</label>
+        <input type="password" inputmode="numeric" maxlength="6" id="pm-current" class="minimal-input" placeholder="••••••" />
+        <label class="field-label" for="pm-new" style="margin-top:8px;">New 6-Digit Passcode</label>
+        <input type="password" inputmode="numeric" maxlength="6" id="pm-new" class="minimal-input" placeholder="6 digits" />
+        <div id="pm-msg" class="pm-msg"></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+        <button type="button" class="subtle-btn" id="pm-cancel">Cancel</button>
+        <button type="button" class="primary-btn" id="pm-save">Save Passcode</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Status Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Standard Script Loading (Zero CORS errors when opened locally) -->
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
